@@ -1,6 +1,8 @@
 #!/usr/bin/env -S gjs -m
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Vinicius Bispo
+// Wavebar Music
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 //
 // Diagnóstico dos players MPRIS da SUA sessão, usando as mesmas classes da
 // extensão (sem precisar do Shell). Só lê: não envia comandos aos players.

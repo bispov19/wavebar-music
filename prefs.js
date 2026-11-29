@@ -1,5 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Vinicius Bispo
+// Wavebar Music
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 //
 // Janela de preferências da Wavebar Music (GTK 4 + libadwaita).
 //
@@ -20,9 +22,10 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 // ---------- Sobre mim (edite à vontade) ----------
 const AUTHOR = {
     name: 'Vinicius Bispo',
+    legalName: 'Vinícius de Souza Bispo',
     bio: 'Estudante de desenvolvimento web e criador de extensões para o GNOME. ' +
         'Gosto de deixar o desktop Linux bonito, rápido e em português.',
-    github: 'https://github.com/viniciusbispo19',
+    github: 'https://github.com/bispov19',
 };
 
 const PROJECTS = [
@@ -396,10 +399,11 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
             title: 'Versão',
             subtitle: version,
         }));
+        about.add(linkRow('Autor', AUTHOR.legalName, AUTHOR.github));
         about.add(linkRow('Código-fonte', this.metadata.url, this.metadata.url));
         about.add(linkRow('Relatar um problema ou sugerir algo',
             'Abra uma issue no GitHub', `${this.metadata.url}/issues`));
-        about.add(linkRow('Licença', 'GNU GPL 3.0 ou posterior — software livre',
+        about.add(linkRow('Licença', 'MIT com atribuição obrigatória (LicenseRef-MIT-Attribution)',
             `${this.metadata.url}/blob/main/LICENSE`));
         about.add(linkRow('Letras', 'Fornecidas pelo LRCLIB (lrclib.net)', 'https://lrclib.net'));
         page.add(about);

@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Vinicius Bispo
+# Wavebar Music
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
+# see LICENSE file
+#
 # Abre um GNOME Shell 51 "aninhado" (numa janela do mutter-devkit), já com a
 # Wavebar Music instalada e ativada.
 #

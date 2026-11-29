@@ -1,5 +1,8 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Vinicius Bispo
+// Wavebar Music
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
+//
 // Wavebar Music — controle de mídia universal (MPRIS) para o painel do GNOME Shell.
 //
 // Este arquivo só monta e desmonta as peças. Toda a lógica vive em lib/:

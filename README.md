@@ -1,4 +1,32 @@
+<p align="center"><img src="store/icon.svg" width="128" alt="Wavebar Music icon"></p>
+
 # Wavebar Music
+
+**A media control for the GNOME Shell panel, with a progress ring colored by the album cover, synchronized lyrics and a waveform seek bar.**
+
+![Expanded pill with the progress ring](store/screenshots/02-panel-pill.png)
+
+| Card | Light theme | Preferences |
+| --- | --- | --- |
+| ![Card with lyrics and waveform](store/screenshots/01-card.png) | ![Light theme](store/screenshots/03-card-light.png) | ![Preferences](store/screenshots/04-preferences.png) |
+
+## Description
+
+Wavebar Music is a native GNOME Shell extension that shows what is playing in the top bar. It works with any MPRIS player, such as Spotify, Deezer, VLC and web browsers, and only appears while a player is active.
+
+The panel indicator is a small pill with animated bars, or a wider one with the album cover, title and artist. Long titles glide slowly with faded edges. The compact pill can also expand when you hover over it or when the track changes. Around the pill, a thin ring follows the song's progress in the main color of the album cover; it is hidden for live streams.
+
+Left-click the pill to pause or resume. Right-click it to open a card with the cover, lyrics that scroll along with the song, a waveform you can click or drag to seek, playback controls, shuffle, repeat and the volume of the app that is playing. With more than one player, switch between them in the card.
+
+The card has light and dark themes and can follow Blur my Shell. Every setting applies instantly, and the GNOME animation setting is respected.
+
+Lyrics come from lrclib.net: the title, artist, album and duration of the current track are sent to that service to find them when the card is open. Covers given as web addresses are downloaded from the address provided by the player.
+
+The settings window is in Portuguese.
+
+---
+
+## Em português
 
 Controle de mídia universal para o painel do GNOME Shell 51.
 
@@ -156,6 +184,8 @@ lib/lyrics.js         cliente LRCLIB (Soup 3) com cache
 lib/lrc.js, util.js   funções puras (testáveis com gjs)
 lib/cache.js          cache LRU em memória e pasta de cache com limite
 schemas/              configurações (GSettings)
+store/                ficha de publicação: descrição, legendas, ícone e capturas
+scripts/screenshots.sh  refaz as imagens de store/ num GNOME Shell de teste isolado
 ```
 
 ## Solução de problemas
@@ -197,8 +227,36 @@ rm -rf ~/.cache/wavebar-music/lyrics
 - As capas vindas de `http(s)` são baixadas do endereço que o próprio player informou.
 - O cache fica em `~/.cache/wavebar-music/`, com no máximo 300 capas e 1000 letras.
 
+## Publicação (extensions.gnome.org)
+
+1. `./scripts/build.sh` gera o pacote `.zip` em `build/`.
+2. Envie o pacote e, na página da extensão, use o ícone e as capturas da pasta `store/`, as legendas de `store/captions.json` e o texto de `store/description.md`.
+3. Para refazer as imagens: `./scripts/screenshots.sh` (precisa do ImageMagick).
+
+A licença é personalizada: o extensions.gnome.org exige compatibilidade com GPL-2.0-or-later e o revisor pode questioná-la.
+
+## Créditos / Credits
+
+Criada por **Vinícius de Souza Bispo** — [github.com/bispov19](https://github.com/bispov19).
+
+Repositório original: <https://github.com/bispov19/wavebar-music>
+
 ## Licença
 
-Copyright (C) 2026 Vinicius Bispo.
+Copyright (c) 2026 Vinícius de Souza Bispo.
 
-A Wavebar Music é software livre: você pode redistribuí-la e/ou modificá-la sob os termos da **GNU General Public License**, versão 3 ou (a seu critério) qualquer versão posterior, publicada pela Free Software Foundation. Veja o arquivo [LICENSE](LICENSE).
+A Wavebar Music usa uma licença baseada na MIT, **com atribuição obrigatória** (`LicenseRef-MIT-Attribution`). O texto que vale é o do arquivo [LICENSE](LICENSE); em resumo, quem **distribui ou disponibiliza** uma cópia, um fork, uma versão modificada ou um projeto com partes substanciais deste código deve:
+
+1. **Manter o copyright**: o aviso `Copyright (c) 2026 Vinícius de Souza Bispo`, os cabeçalhos dos arquivos e o texto da licença.
+2. **Mostrar o crédito** no README e, se houver, na tela "Sobre", com este texto exato e o link:
+
+   ```
+   Based on Wavebar Music by Vinícius de Souza Bispo
+   https://github.com/bispov19/wavebar-music
+   ```
+
+3. **Avisar que modificou** o código, se for o caso, e não se passar pelo projeto original.
+
+Quem não cumprir essas condições não tem permissão para usar o código. Quem só usa a extensão no próprio computador não precisa fazer nada.
+
+> **Nota:** esta não é a licença MIT pura. Por ser personalizada, o GitHub pode mostrá-la como "Other". As versões publicadas antes desta mudança eram GPL-3.0-or-later e continuam assim para quem as obteve.

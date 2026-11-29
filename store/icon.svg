@@ -1,0 +1,29 @@
+<!-- Wavebar Music -->
+<!-- Copyright (c) 2026 Vinícius de Souza Bispo -->
+<!-- SPDX-License-Identifier: LicenseRef-MIT-Attribution -->
+<!-- see LICENSE file -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23232b"/>
+      <stop offset="1" stop-color="#0d0d11"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="52" y1="0" x2="204" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3584e4"/>
+      <stop offset="1" stop-color="#c061cb"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="55.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+  <!-- pílula com o contorno de progresso -->
+  <rect x="38" y="82" width="180" height="92" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="11"/>
+  <path d="M128 82 H172 A46 46 0 0 1 172 174 H84 A46 46 0 0 1 46 154" fill="none" stroke="url(#wave)" stroke-width="11" stroke-linecap="round"/>
+  <!-- barrinhas -->
+  <g stroke="url(#wave)" stroke-width="13" stroke-linecap="round">
+    <path d="M102 119 V137"/><path d="M128.01 106 V150"/><path d="M154 115 V141"/>
+  </g>
+</svg>

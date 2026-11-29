@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Vinicius Bispo
+# Wavebar Music
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
+# see LICENSE file
+#
 # Roda um comando DENTRO do D-Bus da sessão aninhada.
 # Exemplo: ./scripts/nested-run.sh gjs -m scripts/fake-player.js
 #          ./scripts/nested-run.sh mpv --no-video musica.mp3

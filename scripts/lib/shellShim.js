@@ -1,5 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Vinicius Bispo
+// Wavebar Music
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 //
 // Só para scripts fora do Shell: o GNOME Shell adiciona connectObject()/
 // disconnectObject() a todo GObject (misc/signalTracker.js). Num `gjs` puro

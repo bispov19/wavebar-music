@@ -5,7 +5,9 @@
   "shell-version": [
     "51"
   ],
-  "url": "https://github.com/viniciusbispo19/wavebar-music",
-  "version-name": "0.7.2",
+  "url": "https://github.com/bispov19/wavebar-music",
+  "author": "Vinícius de Souza Bispo",
+  "license": "LicenseRef-MIT-Attribution",
+  "version-name": "0.7.3",
   "settings-schema": "org.gnome.shell.extensions.wavebar-music"
 }

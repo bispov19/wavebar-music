@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Vinicius Bispo
+# Wavebar Music
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
+# see LICENSE file
+#
 # Reinicia o Shell aninhado em segundo plano (reinstalando a extensão) e só
 # termina quando o Shell NOVO responder pelo D-Bus.
 # Ciclo típico: ./scripts/nested-restart.sh && ./scripts/nested-test.sh

@@ -1,0 +1,9 @@
+{
+  "uuid": "wavebar-shots@local",
+  "name": "Wavebar Music — capturas",
+  "description": "Só para scripts/screenshots.sh: monta as cenas num GNOME Shell de teste. Não é publicada.",
+  "shell-version": ["51"],
+  "url": "https://github.com/bispov19/wavebar-music",
+  "author": "Vinícius de Souza Bispo",
+  "license": "LicenseRef-MIT-Attribution"
+}

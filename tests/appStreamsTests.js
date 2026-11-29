@@ -1,5 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Vinicius Bispo
+// Wavebar Music
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 import {descendsFrom, normalizeName, parseOwners, pickStreams} from '../lib/appStreams.js';
 
 // Árvore de processos de mentira: filho → pai.

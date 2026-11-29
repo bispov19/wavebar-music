@@ -1,0 +1,17 @@
+<!-- Wavebar Music -->
+<!-- Copyright (c) 2026 Vinícius de Souza Bispo -->
+<!-- SPDX-License-Identifier: LicenseRef-MIT-Attribution -->
+<!-- see LICENSE file -->
+<!-- Capa de exemplo das capturas (desenho do projeto, não é de um disco real). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1055"/><stop offset="0.55" stop-color="#c2397a"/><stop offset="1" stop-color="#ff9a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="300" cy="330" r="130" fill="#ffd98a"/>
+  <path d="M0 380 Q75 330 150 380 T300 380 T450 380 T600 380 V600 H0Z" fill="#8a2a6b"/>
+  <path d="M0 440 Q75 400 150 440 T300 440 T450 440 T600 440 V600 H0Z" fill="#571d5c"/>
+  <path d="M0 510 Q75 470 150 510 T300 510 T450 510 T600 510 V600 H0Z" fill="#2d1245"/>
+</svg>

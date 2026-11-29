@@ -1,4 +1,4 @@
-<p align="center"><img src="store/icon.svg" width="128" alt="Wavebar Music icon"></p>
+<p align="center"><img src="icons/wavebar-music-mark.svg" width="128" alt="Wavebar Music icon"></p>
 
 # Wavebar Music
 
@@ -58,7 +58,7 @@ No **Wayland** o Shell só carrega código novo de extensão depois de um **logo
 gnome-extensions enable wavebar-music@vinicius
 ```
 
-Preferências: app **Extensões** → Wavebar Music → ⚙. A janela tem duas páginas: **Geral** (ícone no painel, tema, Blur my Shell, cache) e **Sobre mim** (o autor e os outros projetos dele). Também abre com:
+Preferências: app **Extensões** → Wavebar Music → ⚙. A janela tem duas páginas: **Geral** (ícone no painel, tema, Blur my Shell, cache) e **Sobre** (versão, licença, repositório e créditos). Também abre com:
 
 ```bash
 gnome-extensions prefs wavebar-music@vinicius
@@ -166,7 +166,9 @@ gjs -m tests/run.js
 
 ```
 extension.js          monta/desmonta tudo (enable/disable)
-prefs.js              preferências: páginas "Geral" e "Sobre mim" (GTK 4 + libadwaita)
+prefs.js              preferências: páginas "Geral" e "Sobre" (GTK 4 + libadwaita)
+prefs/aboutPage.js    aba "Sobre"; prefs.css tem o visual do cartão
+icons/                logo da Wavebar Music (marca, com fundo e simbólico)
 lib/mpris.js          players MPRIS via D-Bus (sem dependência do Shell), repetição (LoopStatus) e aleatório (Shuffle)
 lib/appLookup.js      descobre o app (.desktop) de cada player
 lib/appearance.js     tema claro/escuro + integração com o Blur my Shell

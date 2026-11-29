@@ -1,8 +1,8 @@
-<!-- Wavebar Music -->
-<!-- Copyright (c) 2026 Vinícius de Souza Bispo -->
-<!-- SPDX-License-Identifier: LicenseRef-MIT-Attribution -->
-<!-- see LICENSE file -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Wavebar Music -->
+  <!-- Copyright (c) 2026 Vinícius de Souza Bispo -->
+  <!-- SPDX-License-Identifier: LicenseRef-MIT-Attribution -->
+  <!-- see LICENSE file -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#23232b"/>
@@ -19,11 +19,9 @@
   </defs>
   <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
   <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="55.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
-  <!-- pílula com o contorno de progresso -->
-  <rect x="38" y="82" width="180" height="92" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="11"/>
-  <path d="M128 82 H172 A46 46 0 0 1 172 174 H84 A46 46 0 0 1 46 154" fill="none" stroke="url(#wave)" stroke-width="11" stroke-linecap="round"/>
-  <!-- barrinhas -->
-  <g stroke="url(#wave)" stroke-width="13" stroke-linecap="round">
-    <path d="M102 119 V137"/><path d="M128.01 106 V150"/><path d="M154 115 V141"/>
-  </g>
+  <path d="M155 88 H158 A46 46 0 0 1 158 180 H98 A46 46 0 0 1 98 88 H101" fill="none" stroke="url(#wave)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="128" cy="88" r="14" fill="#ffb347"/>
+  <rect x="93" y="121" width="14" height="26" rx="7" fill="url(#wave)"/>
+  <rect x="121" y="110" width="14" height="48" rx="7" fill="url(#wave)"/>
+  <rect x="149" y="118" width="14" height="32" rx="7" fill="url(#wave)"/>
 </svg>

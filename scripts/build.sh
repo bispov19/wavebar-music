@@ -16,6 +16,9 @@ cd "$(dirname "$0")/.."
 mkdir -p build
 gnome-extensions pack --force --out-dir=build \
     --extra-source=lib \
+    --extra-source=prefs \
+    --extra-source=prefs.css \
+    --extra-source=icons \
     --extra-source=README.md \
     --extra-source=LICENSE \
     --schema=schemas/org.gnome.shell.extensions.wavebar-music.gschema.xml \

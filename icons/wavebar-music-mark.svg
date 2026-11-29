@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Wavebar Music -->
+  <!-- Copyright (c) 2026 Vinícius de Souza Bispo -->
+  <!-- SPDX-License-Identifier: LicenseRef-MIT-Attribution -->
+  <!-- see LICENSE file -->
+  <defs>
+    <linearGradient id="wave" x1="36" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3584e4"/>
+      <stop offset="1" stop-color="#c061cb"/>
+    </linearGradient>
+  </defs>
+  <path d="M164 80 H166 A54 54 0 0 1 166 188 H90 A54 54 0 0 1 90 80 H92" fill="none" stroke="url(#wave)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="128" cy="80" r="16" fill="#ffb347"/>
+  <rect x="86" y="119" width="16" height="30" rx="8" fill="url(#wave)"/>
+  <rect x="120" y="106" width="16" height="56" rx="8" fill="url(#wave)"/>
+  <rect x="154" y="115" width="16" height="38" rx="8" fill="url(#wave)"/>
+</svg>

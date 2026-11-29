@@ -1,0 +1,18 @@
+/* Wavebar Music
+ * Copyright (c) 2026 Vinícius de Souza Bispo
+ * SPDX-License-Identifier: LicenseRef-MIT-Attribution
+ * see LICENSE file
+ *
+ * Estilos da janela de PREFERÊNCIAS (GTK 4 + libadwaita). O stylesheet.css é
+ * do GNOME Shell (St) e não vale aqui. Carregado pelo prefs.js.
+ */
+
+/* Cartão do topo da aba "Sobre" (mesmo padrão da Orla Dock). */
+.about-hero {
+    padding: 32px 24px 28px;
+    border-radius: 16px;
+    border: 1px solid #6f86f5;
+    background-color: var(--card-bg-color);
+    /* Um brilho bem leve em volta da borda. */
+    box-shadow: 0 0 0 3px alpha(#6f86f5, 0.14);
+}

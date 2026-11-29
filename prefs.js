@@ -10,34 +10,45 @@
 // para o GSettings; a extensão escuta "changed" e aplica na hora.
 //
 // Páginas: "Geral" (ícone no painel, contorno de progresso, aparência, Blur my
-// Shell, cache) e "Sobre mim".
+// Shell, cache) e "Sobre" (prefs/aboutPage.js).
 
 import Adw from 'gi://Adw';
+import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-// ---------- Sobre mim (edite à vontade) ----------
-const AUTHOR = {
-    name: 'Vinicius Bispo',
-    legalName: 'Vinícius de Souza Bispo',
-    bio: 'Estudante de desenvolvimento web e criador de extensões para o GNOME. ' +
-        'Gosto de deixar o desktop Linux bonito, rápido e em português.',
-    github: 'https://github.com/bispov19',
-};
+import {buildAboutPage} from './prefs/aboutPage.js';
 
-const PROJECTS = [
-    ['Orla Dock', 'Dock inspirada no macOS, com widget da Wavebar Music',
-        'https://github.com/bispov19/orla-dock'],
-    ['AeroTask', 'Barra de menus global no estilo do macOS para o GNOME Shell',
-        'https://github.com/bispov19/aerotask'],
-    ['Hiragana Clock', 'Widget de área de trabalho com o dia da semana em hiragana',
-        'https://github.com/bispov19/hiragana-clock'],
-    ['Nautilus Vitrine', 'Modo Colunas e painel de pré-visualização para o Arquivos (Nautilus)',
-        'https://github.com/bispov19/nautilus-vitrine'],
-];
+/** Dados da aba "Sobre" (o desenho fica em prefs/aboutPage.js). */
+function aboutInfo(metadata, extensionPath) {
+    return {
+        name: 'Wavebar Music',
+        description: 'Controle de mídia elegante e fluido para o painel do GNOME Shell.',
+        version: metadata['version-name'] ?? String(metadata.version ?? '?'),
+        license: 'MIT + Attribution', // a mesma do LICENSE
+        repoUrl: metadata.url,
+        logoPath: GLib.build_filenamev([extensionPath, 'icons', 'wavebar-music-mark.svg']),
+        author: {name: 'ViniB19', role: 'Web Developer · Autor e mantenedor'},
+        // Só recursos que existem de verdade (ver README).
+        features: [
+            'Qualquer player MPRIS',
+            'Pílula compacta ou expandida',
+            'Contorno de progresso na cor da capa',
+            'Letras sincronizadas',
+            'Progresso em forma de onda',
+            'Aleatório e repetir',
+            'Volume por aplicativo',
+            'Vários players',
+            'Tema claro e escuro',
+            'Integração com o Blur my Shell',
+        ],
+        notice: 'Wavebar Music é um projeto independente e de código aberto. ' +
+            'As letras são fornecidas pelo LRCLIB (lrclib.net).',
+    };
+}
 
 const BMS_UUID = 'blur-my-shell@aunetx';
 const PANEL_MODES = [
@@ -136,23 +147,32 @@ function sliderRow(settings, key, title, {min, max, step, unit}) {
     return row;
 }
 
-// Abre um link no navegador padrão (Gtk.UriLauncher é a API atual do GTK 4).
-function openUri(widget, uri) {
-    new Gtk.UriLauncher({uri}).launch(widget.get_root(), null, null);
-}
-
-// Linha clicável com ícone de "link externo".
-function linkRow(title, subtitle, uri) {
-    const row = new Adw.ActionRow({title, subtitle, activatable: true});
-    row.add_suffix(new Gtk.Image({icon_name: 'adw-external-link-symbolic'}));
-    row.connect('activated', () => openUri(row, uri));
-    return row;
+// Carrega o prefs.css; devolve uma função que o remove ao fechar a janela.
+function loadCss(extensionPath) {
+    const display = Gdk.Display.get_default();
+    const provider = new Gtk.CssProvider();
+    provider.load_from_path(GLib.build_filenamev([extensionPath, 'prefs.css']));
+    Gtk.StyleContext.add_provider_for_display(display, provider,
+        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+    return () => Gtk.StyleContext.remove_provider_for_display(display, provider);
 }
 
 export default class WavebarMusicPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         window.set_default_size(600, 780);
+
+        // Pasta icons/ no tema de ícones do GTK: o ícone da aba "Sobre" é achado
+        // pelo nome e recolorido no claro/escuro. (Uma vez por processo.)
+        const iconTheme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default());
+        const iconsDir = GLib.build_filenamev([this.path, 'icons']);
+        if (!iconTheme.get_search_path().includes(iconsDir))
+            iconTheme.add_search_path(iconsDir);
+        const unloadCss = loadCss(this.path);
+        window.connect('close-request', () => {
+            unloadCss();
+            return false;
+        });
 
         const general = new Adw.PreferencesPage({
             title: 'Geral',
@@ -165,7 +185,7 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
         general.add(this._cacheGroup());
         window.add(general);
 
-        window.add(this._aboutMePage());
+        window.add(buildAboutPage({window, info: aboutInfo(this.metadata, this.path)}));
     }
 
     // ---------- Geral ----------
@@ -345,69 +365,5 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
         row.add_suffix(button);
         group.add(row);
         return group;
-    }
-
-    // ---------- Sobre mim ----------
-
-    _aboutMePage() {
-        const page = new Adw.PreferencesPage({
-            title: 'Sobre mim',
-            icon_name: 'avatar-default-symbolic',
-        });
-
-        // Cabeçalho: avatar com iniciais (sem baixar foto nenhuma da internet),
-        // nome, bio e botão para o GitHub.
-        const header = new Gtk.Box({
-            orientation: Gtk.Orientation.VERTICAL,
-            spacing: 10,
-            halign: Gtk.Align.CENTER,
-            margin_top: 12,
-            margin_bottom: 6,
-        });
-        header.append(new Adw.Avatar({size: 96, text: AUTHOR.name, show_initials: true}));
-        header.append(new Gtk.Label({label: AUTHOR.name, css_classes: ['title-1']}));
-        header.append(new Gtk.Label({
-            label: AUTHOR.bio,
-            wrap: true,
-            justify: Gtk.Justification.CENTER,
-            max_width_chars: 48,
-            css_classes: ['dim-label'],
-        }));
-        const github = new Gtk.Button({
-            label: 'Meu GitHub',
-            halign: Gtk.Align.CENTER,
-            margin_top: 4,
-            css_classes: ['pill', 'suggested-action'],
-        });
-        github.connect('clicked', () => openUri(github, AUTHOR.github));
-        header.append(github);
-
-        const headerGroup = new Adw.PreferencesGroup();
-        headerGroup.add(header);
-        page.add(headerGroup);
-
-        const projects = new Adw.PreferencesGroup({
-            title: 'Meus outros projetos para o GNOME',
-        });
-        for (const [title, subtitle, uri] of PROJECTS)
-            projects.add(linkRow(title, subtitle, uri));
-        page.add(projects);
-
-        const version = this.metadata['version-name'] ?? String(this.metadata.version ?? '');
-        const about = new Adw.PreferencesGroup({title: 'Sobre a Wavebar Music'});
-        about.add(new Adw.ActionRow({
-            title: 'Versão',
-            subtitle: version,
-        }));
-        about.add(linkRow('Autor', AUTHOR.legalName, AUTHOR.github));
-        about.add(linkRow('Código-fonte', this.metadata.url, this.metadata.url));
-        about.add(linkRow('Relatar um problema ou sugerir algo',
-            'Abra uma issue no GitHub', `${this.metadata.url}/issues`));
-        about.add(linkRow('Licença', 'MIT com atribuição obrigatória (LicenseRef-MIT-Attribution)',
-            `${this.metadata.url}/blob/main/LICENSE`));
-        about.add(linkRow('Letras', 'Fornecidas pelo LRCLIB (lrclib.net)', 'https://lrclib.net'));
-        page.add(about);
-
-        return page;
     }
 }

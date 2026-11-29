@@ -157,6 +157,41 @@ function loadCss(extensionPath) {
     return () => Gtk.StyleContext.remove_provider_for_display(display, provider);
 }
 
+// Primeiro descendente de `widget` que satisfaz `test` (ou null).
+function findWidget(widget, test) {
+    for (let child = widget.get_first_child(); child; child = child.get_next_sibling()) {
+        const found = test(child) ? child : findWidget(child, test);
+        if (found)
+            return found;
+    }
+    return null;
+}
+
+/**
+ * Abas sempre EMBAIXO. A Adw.PreferencesWindow só usa a barra inferior em
+ * janelas estreitas e não tem opção para fixá-la: mantemos a barra revelada
+ * e o título no topo, mesmo quando ela tenta trocar (ao mudar de largura).
+ */
+function keepTabsAtBottom(window) {
+    const bar = findWidget(window, w => w instanceof Adw.ViewSwitcherBar);
+    // O seletor do topo divide uma Gtk.Stack com o título da janela.
+    const top = findWidget(window, w => w instanceof Adw.ViewSwitcher &&
+        w.get_parent() instanceof Gtk.Stack)?.get_parent();
+    const title = top && findWidget(top, w => w instanceof Adw.WindowTitle);
+    if (!bar || !title)
+        return; // outra versão do libadwaita: fica o comportamento padrão
+
+    const sync = () => {
+        if (!bar.reveal)
+            bar.reveal = true;
+        if (top.visible_child !== title)
+            top.visible_child = title;
+    };
+    bar.connect('notify::reveal', sync);
+    top.connect('notify::visible-child', sync);
+    sync();
+}
+
 export default class WavebarMusicPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
@@ -186,6 +221,7 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
         window.add(general);
 
         window.add(buildAboutPage({window, info: aboutInfo(this.metadata, this.path)}));
+        keepTabsAtBottom(window);
     }
 
     // ---------- Geral ----------

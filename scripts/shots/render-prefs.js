@@ -39,6 +39,35 @@ window.set_default_size(760, 900);
 window.present();
 
 // Callbacks, e não await: dentro do MainLoop as continuações não rodariam.
+// As abas têm de ficar embaixo em qualquer largura.
+function find(widget, test) {
+    for (let c = widget.get_first_child(); c; c = c.get_next_sibling()) {
+        const found = test(c) ? c : find(c, test);
+        if (found)
+            return found;
+    }
+    return null;
+}
+function checkTabs() {
+    const bar = find(window, w => w instanceof Adw.ViewSwitcherBar);
+    const top = find(window, w => w instanceof Adw.ViewSwitcher && w.get_parent() instanceof Gtk.Stack);
+    const ok = bar?.reveal && bar.get_mapped() && bar.get_height() > 20 && !top.get_mapped();
+    print(`${ok ? 'PASS' : 'FAIL'} abas embaixo com ${window.get_width()}px`);
+    failed ||= !ok;
+}
+const WIDTHS = [1000, 420, 600, 760];
+function resize(i) {
+    if (i >= WIDTHS.length) {
+        capture(0);
+        return;
+    }
+    window.set_default_size(WIDTHS[i], 900);
+    after(900, () => {
+        checkTabs();
+        resize(i + 1);
+    });
+}
+
 const loop = new GLib.MainLoop(null, false);
 let failed = pages.length === 0;
 const after = (ms, fn) => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
@@ -67,6 +96,6 @@ function capture(i) {
         capture(i + 1);
     });
 }
-after(1500, () => capture(0));
+after(1500, () => resize(0));
 loop.run();
 System.exit(failed ? 1 : 0);

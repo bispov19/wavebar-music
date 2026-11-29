@@ -62,6 +62,6 @@ cp "$OUT/card-light.png" store/screenshots/03-card-light.png
 cp "$OUT/prefs-1.png" store/screenshots/04-preferences.png
 [ -z "${KEEP:-}" ] || cp -r "$OUT" "$WORK/log" "$KEEP"
 for size in 256 512; do
-    magick -background none -density $((size * 96 / 256)) store/icon.svg -resize "${size}x${size}" "store/icon-$size.png"
+    magick -background none -density $((size * 96 / 256)) store/icon.svg -resize "${size}x${size}" -strip -define png:exclude-chunks=date,time "store/icon-$size.png"
 done
 echo "Ficha pronta em store/"

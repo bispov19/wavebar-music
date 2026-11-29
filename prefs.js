@@ -29,14 +29,14 @@ const AUTHOR = {
 };
 
 const PROJECTS = [
-    ['Luma Dock', 'Dock leve e bonita para o GNOME, com prévias de janela e Music Pill',
-        'https://github.com/viniciusbispo19/luma-dock'],
-    ['Luma Menu', 'Barra de menus global no estilo do macOS para o GNOME Shell',
-        'https://github.com/viniciusbispo19/luma-menu'],
+    ['Orla Dock', 'Dock inspirada no macOS, com widget da Wavebar Music',
+        'https://github.com/bispov19/orla-dock'],
+    ['AeroTask', 'Barra de menus global no estilo do macOS para o GNOME Shell',
+        'https://github.com/bispov19/aerotask'],
     ['Hiragana Clock', 'Widget de área de trabalho com o dia da semana em hiragana',
-        'https://github.com/viniciusbispo19/hiragana-clock'],
+        'https://github.com/bispov19/hiragana-clock'],
     ['Nautilus Vitrine', 'Modo Colunas e painel de pré-visualização para o Arquivos (Nautilus)',
-        'https://github.com/viniciusbispo19/nautilus-vitrine'],
+        'https://github.com/bispov19/nautilus-vitrine'],
 ];
 
 const BMS_UUID = 'blur-my-shell@aunetx';

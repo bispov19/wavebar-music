@@ -223,7 +223,7 @@ rm -rf ~/.cache/wavebar-music/lyrics
 
 ## Privacidade
 
-- Para buscar letras, a Wavebar Music envia ao `lrclib.net` o **título, o artista, o álbum e a duração** da faixa que está tocando. Nada mais: o User-Agent é genérico (`WavebarMusic/0.4`).
+- Para buscar letras, a Wavebar Music envia ao `lrclib.net` o **título, o artista, o álbum e a duração** da faixa que está tocando. Nada mais: o User-Agent é genérico (`WavebarMusic/0.5`).
 - As capas vindas de `http(s)` são baixadas do endereço que o próprio player informou.
 - O cache fica em `~/.cache/wavebar-music/`, com no máximo 300 capas e 1000 letras.
 

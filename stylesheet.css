@@ -287,17 +287,50 @@
 }
 
 .wavebar-music-lyric-line {
-    transition-duration: 200ms;   /* a linha atual acende/apaga em crossfade */
     font-weight: 700;
     color: rgba(255, 255, 255, 0.35);
 }
 
-.wavebar-music-lyric-line.wavebar-music-active {
-    color: #ffffff;
+/* Linha atual: o MESMO azul da onda, do volume e dos botões ligados (a cor de
+   destaque do sistema), em negrito, nos dois temas. É uma cópia do texto
+   sobre a linha apagada; playerCard.js faz o crossfade entre as duas. */
+.wavebar-music-lyric-line.wavebar-music-lyric-lit,
+.wavebar-music-theme-light .wavebar-music-lyric-line.wavebar-music-lyric-lit {
+    color: -st-accent-color;
 }
 
+/* Sombra suave em volta das letras: o azul continua legível quando o fundo
+   do card é translúcido (Blur my Shell, vidro de outras extensões). */
+.wavebar-music-lyric-line.wavebar-music-lyric-lit {
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
+}
+
+.wavebar-music-theme-light .wavebar-music-lyric-line.wavebar-music-lyric-lit {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Aviso discreto acima de uma letra sem destaque de linha. */
+.wavebar-music-lyrics-note {
+    font-size: 0.8em;
+    font-style: italic;
+    padding-bottom: 2px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.wavebar-music-theme-light .wavebar-music-lyrics-note {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+/* Letra SEM tempos: cada linha separada, todas no mesmo tom apagado e
+   neutro (sem azul, sem negrito): o card não finge uma sincronia que não existe. */
 .wavebar-music-lyric-plain {
-    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Linha em branco entre estrofes: só espaço, nunca acende. */
+.wavebar-music-lyric-gap {
+    height: 6px;
 }
 
 .wavebar-music-lyrics-status {
@@ -311,12 +344,8 @@
     color: rgba(0, 0, 0, 0.32);
 }
 
-.wavebar-music-theme-light .wavebar-music-lyric-line.wavebar-music-active {
-    color: #1c1c20;
-}
-
 .wavebar-music-theme-light .wavebar-music-lyric-plain {
-    color: rgba(0, 0, 0, 0.78);
+    color: rgba(0, 0, 0, 0.45);
 }
 
 .wavebar-music-theme-light .wavebar-music-lyrics-status {

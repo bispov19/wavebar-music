@@ -66,6 +66,11 @@
       <summary>Rolagem automática do título longo</summary>
       <description>Títulos que não cabem rolam devagar de um lado para o outro (só com a música tocando).</description>
     </key>
+    <key name="approximate-lyrics-sync" type="b">
+      <default>false</default>
+      <summary>Destaque aproximado para letras sem sincronia</summary>
+      <description>Sem letra com tempos (LRC), distribui as linhas pela duração da faixa e destaca uma por vez, com o aviso "Sincronização aproximada". Desligado, a letra aparece parada e toda apagada.</description>
+    </key>
     <key name="show-progress-ring" type="b">
       <default>true</default>
       <summary>Contorno de progresso em volta da pílula</summary>

@@ -100,10 +100,13 @@ O ícone do painel herda a cor do texto do painel, então funciona também com o
 
 ## Letras
 
-- **Letra sincronizada:** a linha atual fica destacada e centralizada. Se você rolar com o mouse, a rolagem automática pausa e volta sozinha para a linha atual depois de ~3 s.
-- **Letra sem sincronia:** rola sozinha, proporcionalmente ao tempo da música.
+- **Uma linha por vez:** com letra sincronizada (com tempos, formato LRC), só a linha cantada agora fica acesa, em **azul** (a cor de destaque, a mesma da onda e dos botões) e negrito, com transição suave; todas as outras ficam apagadas e a linha atual fica centralizada. Linhas em branco entre estrofes são só espaço: durante a pausa nenhuma linha acende. O destaque entra ~0,3 s antes do tempo da linha, para chegar junto com a voz. Se você rolar com o mouse, a rolagem automática pausa e volta sozinha depois de ~3 s.
+- **A versão sincronizada vem primeiro:** a busca no LRCLIB tenta a busca exata (com álbum, com o álbum sem "(Deluxe)/(… Edition)" e sem álbum) e a busca por título e artista em variações do título (sem "feat.", "- From … Soundtrack", "(Ao Vivo)/(Live)", "- Remastered"…), e só aceita uma letra sem tempos quando não existe a sincronizada da versão que está tocando (duração com até 3 s de diferença).
+- **Letra sem sincronia:** aparece parada, linha a linha, toda no mesmo tom apagado (sem azul), com o aviso "Letra não sincronizada". A opção **Destaque aproximado para letras sem sincronia** (Preferências › Letras, desligada por padrão) distribui as linhas pela duração da faixa e mostra "Sincronização aproximada".
+- **Player sem posição** (não informa `Position` no MPRIS): a letra aparece parada, sem destaque, com um aviso.
 - **Vídeos de navegador** como "Artista - Música (Official Video)", "Vídeo oficial" ou canais "VEVO"/"- Topic" são limpos antes da busca e na exibição.
-- **Clipes com introdução:** se a duração do vídeo não bate com a da música, a letra aparece sem sincronia, porque a sincronia ficaria errada.
+- **Cache:** letras sincronizadas ficam guardadas; sem sincronia, a busca é refeita depois de 7 dias; "não encontrada", depois de 1 dia.
+- **Fonte:** só o LRCLIB. Outras fontes gratuitas com tempos (como a API não oficial do NetEase) foram avaliadas e não trouxeram as letras que faltam no LRCLIB.
 
 ## Particularidades dos players (tratadas)
 

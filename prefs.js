@@ -215,6 +215,7 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
         });
         general.add(this._panelGroup(settings));
         general.add(this._progressGroup(settings));
+        general.add(this._lyricsGroup(settings));
         general.add(this._appearanceGroup(settings));
         general.add(this._blurGroup(settings));
         general.add(this._cacheGroup());
@@ -292,6 +293,21 @@ export default class WavebarMusicPreferences extends ExtensionPreferences {
         settings.connect('changed::panel-mode', syncSensitive);
         settings.connect('changed::expand-on-track-change', syncSensitive);
 
+        return group;
+    }
+
+    _lyricsGroup(settings) {
+        const group = new Adw.PreferencesGroup({
+            title: 'Letras',
+            description: 'A linha cantada agora fica em azul, uma por vez, quando a letra tem ' +
+                'tempos (sincronizada). Letras sem tempos aparecem paradas e apagadas.',
+        });
+        const approx = new Adw.SwitchRow({
+            title: 'Destaque aproximado para letras sem sincronia',
+            subtitle: 'Distribui as linhas pela duração da faixa. Pode não acompanhar a voz',
+        });
+        settings.bind('approximate-lyrics-sync', approx, 'active', Gio.SettingsBindFlags.DEFAULT);
+        group.add(approx);
         return group;
     }
 

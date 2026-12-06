@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: LicenseRef-MIT-Attribution
 // see LICENSE file
 import {
-    cleanArtist, cleanTitle, findLineIndex, forceSplitArtistTitle, parseLrc, pickBestResult,
-    splitArtistTitle, toLyrics,
+    approximateLines, cleanAlbum, cleanArtist, cleanTitle, findLineIndex, forceSplitArtistTitle, lyricsRank, parseLrc, pickBestResult,
+    primaryArtist, searchTitle, searchVariants, splitArtistTitle, toLyrics,
 } from '../lib/lrc.js';
 
 export function register({test, assert, assertEqual}) {
@@ -109,5 +109,92 @@ export function register({test, assert, assertEqual}) {
             {kind: 'plain', text: 'a\nb'});
         assertEqual(toLyrics({}), null);
         assert(toLyrics(null) === null, 'null');
+    });
+
+    test('parseLrc: [mm:ss.xx], [mm:ss.xxx], [mm:ss], metadados e linhas vazias', () => {
+        const lines = parseLrc('[ar:X]\n[ti:Y]\n[length:03:20]\n\n[00:01.5]a\n[00:02.25]b\n[00:03.125]c\n[00:04]d\n[00:05.00]\n');
+        assertEqual(lines.map(l => [l.time / 1000, l.text]),
+            [[1500, 'a'], [2250, 'b'], [3125, 'c'], [4000, 'd'], [5000, '']]);
+    });
+
+    test('searchTitle tira participações, From e ao vivo', () => {
+        assertEqual(searchTitle('Shallow (feat. Bradley Cooper)'), 'Shallow');
+        assertEqual(searchTitle('Song ft. Other'), 'Song');
+        assertEqual(searchTitle('Footloose - From "Footloose" Soundtrack'), 'Footloose');
+        assertEqual(searchTitle('Let It Go (From "Frozen")'), 'Let It Go');
+        assertEqual(searchTitle('Pós (Ao Vivo)'), 'Pós');
+        assertEqual(searchTitle('Tubarões Ao Vivo'), 'Tubarões');
+        assertEqual(searchTitle('Oceans - Ao Vivo'), 'Oceans');
+        assertEqual(searchTitle('Hotel California (Live on MTV, 1994)'), 'Hotel California');
+        assertEqual(searchTitle('Yesterday - Remastered 2009'), 'Yesterday');
+        // Palavras normais não somem.
+        assertEqual(searchTitle('Live and Let Die'), 'Live and Let Die');
+        assertEqual(searchTitle('Liverpool'), 'Liverpool');
+    });
+
+    test('primaryArtist mantém duplas', () => {
+        assertEqual(primaryArtist('Henrique & Juliano'), 'Henrique & Juliano');
+        assertEqual(primaryArtist('Felipe e Rodrigo'), 'Felipe e Rodrigo');
+        assertEqual(primaryArtist('Anitta feat. Pedro Sampaio'), 'Anitta');
+        assertEqual(primaryArtist('A, B'), 'A');
+    });
+
+    test('searchVariants: da mais fiel à mais solta, sem repetir', () => {
+        const v = searchVariants('Shallow (feat. Bradley Cooper)', 'Lady Gaga', 'A Star Is Born');
+        assertEqual(v[0], {title: 'Shallow (feat. Bradley Cooper)', artist: 'Lady Gaga', album: 'A Star Is Born'});
+        assert(v.some(x => x.title === 'Shallow' && x.artist === 'Lady Gaga'), 'sem a variação limpa');
+        assertEqual(searchVariants('Song', 'Band').length, 1);
+        const yt = searchVariants('Queen - Bohemian Rhapsody (Official Video)', 'Queen Official');
+        assert(yt.some(x => x.title === 'Bohemian Rhapsody' && x.artist === 'Queen'), 'vídeo não separado');
+    });
+
+    test('pickBestResult: sincronizada da versão certa ganha de texto com título idêntico', () => {
+        const results = [
+            {trackName: 'Pós', artistName: 'Felipe e Rodrigo', duration: 175, plainLyrics: 'x'},
+            {trackName: 'Pós (Ao Vivo)', artistName: 'Felipe e Rodrigo', duration: 176, syncedLyrics: '[00:01]x'},
+        ];
+        const r = pickBestResult(results, {title: 'Pós', artist: 'Felipe e Rodrigo', durationS: 175});
+        assertEqual([r.record.trackName, lyricsRank(r)], ['Pós (Ao Vivo)', 3]);
+    });
+
+    test('pickBestResult: artista diferente perde', () => {
+        const results = [
+            {trackName: 'Leão', artistName: 'Outra Pessoa', duration: 166, syncedLyrics: '[00:01]x'},
+            {trackName: 'Leão', artistName: 'Marília Mendonça', duration: 166, plainLyrics: 'x'},
+        ];
+        const r = pickBestResult(results, {title: 'Leão', artist: 'Marilia Mendonca', durationS: 166});
+        assertEqual(r.record.artistName, 'Marília Mendonça');
+    });
+
+    test('lyricsRank', () => {
+        assertEqual(lyricsRank(null), 0);
+        assertEqual(lyricsRank({record: {syncedLyrics: '[00:01]a'}, durationMatch: false}), 1);
+        assertEqual(lyricsRank({record: {plainLyrics: 'a'}, durationMatch: true}), 2);
+        assertEqual(lyricsRank({record: {syncedLyrics: 'sem tempos'}, durationMatch: true}), 2);
+        assertEqual(lyricsRank({record: {syncedLyrics: '[00:01]a'}, durationMatch: true}), 3);
+    });
+
+    test('cleanAlbum e searchTitle tiram edições', () => {
+        assertEqual(cleanAlbum('The Innocents (21st Anniversary Edition)'), 'The Innocents');
+        assertEqual(cleanAlbum('Abbey Road (Super Deluxe Edition)'), 'Abbey Road');
+        assertEqual(cleanAlbum('A Night at the Opera (2011 Remaster)'), 'A Night at the Opera');
+        assertEqual(cleanAlbum('Rumours'), 'Rumours');
+        assertEqual(searchTitle('A Little Respect (Remastered 2009)'), 'A Little Respect');
+        assertEqual(searchTitle('Song (Deluxe Version)'), 'Song');
+    });
+
+    test('searchVariants inclui o álbum limpo e a busca sem álbum', () => {
+        const v = searchVariants('A Little Respect', 'Erasure', 'The Innocents (21st Anniversary Edition)');
+        assertEqual(v.slice(0, 3).map(x => x.album),
+            ['The Innocents (21st Anniversary Edition)', 'The Innocents', '']);
+    });
+
+    test('approximateLines: uma linha por vez, pausas não acendem', () => {
+        const lines = approximateLines('a\nb\n\nc\n', 300e6);
+        assertEqual(lines.map(l => [l.time / 1e6, l.text]), [[0, 'a'], [100, 'b'], [200, ''], [200, 'c']]);
+        // No tempo de "c", acende "c" (não a pausa).
+        assertEqual(lines[findLineIndex(lines, 200e6)].text, 'c');
+        assertEqual(approximateLines('a', 0), []);
+        assertEqual(approximateLines('', 100e6), []);
     });
 }

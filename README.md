@@ -35,7 +35,7 @@ Controle de mídia universal para o painel do GNOME Shell 51.
 - Dois **modos de exibição** do ícone: **compacto** (só as barrinhas) e **expandido** (capa redonda + título e artista + barrinhas; fundo neutro, com a cor de destaque só nas barrinhas e no anel da capa). Títulos longos deslizam devagar e suavemente, com pausa no início e no fim e esmaecimento nas bordas. Pausado, capa e título ficam apagados. No compacto, a pílula pode expandir ao passar o mouse ou por alguns segundos ao trocar de faixa.
 - **Contorno de progresso** em volta da pílula: começa no topo e dá a volta acompanhando o tempo da música, na **cor dominante da capa**, que muda a cada faixa com transição suave, e um brilho discreto. Sem capa, usa a cor de destaque (a mesma das barrinhas). Some em transmissões ao vivo.
 - Opção de **ocultar o ícone do painel superior** (para quem usa o wavebar-music-pill na Orla Dock).
-- **Clique esquerdo** no ícone: pausa o que estiver tocando, em qualquer player (se houver vários tocando, pausa todos). Se nada estiver tocando, retoma o último player usado.
+- **Clique esquerdo** no ícone: pausa o que estiver tocando, em qualquer player (se houver vários tocando, pausa todos). O clique seguinte retoma exatamente os que ele pausou; se não houver nenhum, retoma o último player usado.
 - **Clique direito** no ícone (ou Enter/Espaço com o ícone focado): abre o card com a capa, o título, o artista, o player, a **letra com rolagem automática**, a **onda de progresso** (clique ou arraste para pular) e os controles.
 - Botões **Aleatório** (à esquerda) e **Repetir** (à direita) no card. O Repetir alterna entre não repetir, repetir a lista e repetir a música. Ligados, ficam na cor de destaque. Aparecem quando o player oferece a opção: Spotify, Deezer e VLC têm; navegadores não. Se o player só oferece um dos dois, o outro lado fica vazio para o play/pause continuar centralizado.
 - **Volume do app** logo abaixo dos controles: ajusta só o volume do player mostrado no card (o mesmo de Configurações › Som › Níveis de volume). O volume geral continua no painel do GNOME e nas teclas de volume. Clique no ícone para silenciar/ativar o app; a porcentagem aparece enquanto você ajusta. Se o app não tiver áudio aberto no momento (ex.: navegador pausado), o slider fica apagado.
@@ -101,9 +101,12 @@ O ícone do painel herda a cor do texto do painel, então funciona também com o
 ## Letras
 
 - **Uma linha por vez:** com letra sincronizada (com tempos, formato LRC), só a linha cantada agora fica acesa, em **azul** (a cor de destaque, a mesma da onda e dos botões) e negrito, com transição suave; todas as outras ficam apagadas e a linha atual fica centralizada. Linhas em branco entre estrofes são só espaço: durante a pausa nenhuma linha acende. O destaque entra ~0,3 s antes do tempo da linha, para chegar junto com a voz. Se você rolar com o mouse, a rolagem automática pausa e volta sozinha depois de ~3 s.
-- **A versão sincronizada vem primeiro:** a busca no LRCLIB tenta a busca exata (com álbum, com o álbum sem "(Deluxe)/(… Edition)" e sem álbum) e a busca por título e artista em variações do título (sem "feat.", "- From … Soundtrack", "(Ao Vivo)/(Live)", "- Remastered"…), e só aceita uma letra sem tempos quando não existe a sincronizada da versão que está tocando (duração com até 3 s de diferença).
+- **A versão sincronizada vem primeiro:** a busca no LRCLIB tenta a busca exata (com álbum, com o álbum sem "(Deluxe)/(… Edition)" e sem álbum) e a busca por título e artista em variações do título (sem "feat.", "- From … Soundtrack", "(Ao Vivo)/(Live)", "- Remastered"…), e só aceita uma letra sem tempos quando não existe a sincronizada da versão que está tocando (mesma duração, com até 3 s de diferença, já descontado o crossfade).
+- **Tempos conferidos:** o LRCLIB é colaborativo e tem letras mal cronometradas. Entre os registros da mesma música, vence o que tem outros independentes concordando com os tempos dele. Se só existir versão com outra duração (até 20 s), ela é usada com o aviso "Tempos de outra versão: pode haver diferença".
+- **Crossfade:** com crossfade ligado (ex.: no Spotify), o player informa toda música até 12 s mais curta. A Wavebar deduz esse valor sozinha, por player, pelas últimas músicas, e procura a letra pela duração verdadeira.
+- **Vários players:** cada player tem a própria posição, conferida com ele a cada 1 s enquanto o card está aberto; a letra é sempre a do player mostrado.
 - **Letra sem sincronia:** aparece parada, linha a linha, toda no mesmo tom apagado (sem azul), com o aviso "Letra não sincronizada". A opção **Destaque aproximado para letras sem sincronia** (Preferências › Letras, desligada por padrão) distribui as linhas pela duração da faixa e mostra "Sincronização aproximada".
-- **Player sem posição** (não informa `Position` no MPRIS): a letra aparece parada, sem destaque, com um aviso.
+- **Player sem posição** (não informa `Position` no MPRIS): a letra aparece parada, sem destaque, com um aviso, e volta a destacar assim que ele informar.
 - **Vídeos de navegador** como "Artista - Música (Official Video)", "Vídeo oficial" ou canais "VEVO"/"- Topic" são limpos antes da busca e na exibição.
 - **Cache:** letras sincronizadas ficam guardadas; sem sincronia, a busca é refeita depois de 7 dias; "não encontrada", depois de 1 dia.
 - **Fonte:** só o LRCLIB. Outras fontes gratuitas com tempos (como a API não oficial do NetEase) foram avaliadas e não trouxeram as letras que faltam no LRCLIB.
@@ -154,6 +157,7 @@ Outras ferramentas, todas com a sessão aninhada rodando:
 |---|---|
 | `scripts/nested-eval.sh 'código'` | Roda JavaScript dentro do Shell aninhado |
 | `scripts/nested-screenshot.sh [png]` | Tira um print do Shell aninhado |
+| `scripts/nested-sync-test.sh` | Regressão com seis players ao mesmo tempo, cada um com um mau comportamento real: linha da letra certa, nada de misturar players e nenhuma pausa sem clique |
 | `scripts/nested-test.sh [ciclos]` | Testa robustez e vazamentos: ativar/desativar com o card aberto, timers, bloqueio de tela |
 | `scripts/nested-stop.sh` | Encerra a sessão aninhada e a ponte |
 
@@ -194,6 +198,16 @@ scripts/screenshots.sh  refaz as imagens de store/ num GNOME Shell de teste isol
 ```
 
 ## Solução de problemas
+
+### A música pausou e eu não pedi
+
+A Wavebar só envia Play/Pause por um clique (no ícone ou no botão do card), e cada envio fica registrado com o motivo. Quando um player pausa por outro caminho (ele mesmo, tecla de mídia, fone, outro app), ela registra que não foi ela:
+
+```bash
+journalctl -b -o short /usr/bin/gnome-shell | grep "Wavebar Music"
+# [Wavebar Music] Pause em spotify: clique no ícone do painel
+# [Wavebar Music] spotify pausou por conta própria (não foi a Wavebar).
+```
 
 **Ver os logs**
 

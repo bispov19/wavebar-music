@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: LicenseRef-MIT-Attribution
 // see LICENSE file
 import {
-    approximateLines, cleanAlbum, cleanArtist, cleanTitle, findLineIndex, forceSplitArtistTitle, lyricsRank, parseLrc, pickBestResult,
-    primaryArtist, searchTitle, searchVariants, splitArtistTitle, toLyrics,
+    approximateLines, cleanAlbum, cleanArtist, cleanTitle, crossfadeHint, findLineIndex, forceSplitArtistTitle, learnCrossfade, lyricsRank, parseLrc, pickBestResult, pickSynced,
+    primaryArtist, searchTitle, searchVariants, splitArtistTitle, timingsAgree, toLyrics,
 } from '../lib/lrc.js';
 
 export function register({test, assert, assertEqual}) {
@@ -196,5 +196,77 @@ export function register({test, assert, assertEqual}) {
         assertEqual(lines[findLineIndex(lines, 200e6)].text, 'c');
         assertEqual(approximateLines('a', 0), []);
         assertEqual(approximateLines('', 100e6), []);
+    });
+
+    // LRC de mentira: 8 linhas a cada 10 s, deslocadas por `offset` segundos.
+    const lrc = (offset, jitter = 0) => Array.from({length: 8}, (_, k) => {
+        const t = 10 + k * 10 + offset + (k % 2) * jitter;
+        return `[${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}]linha ${k}`;
+    }).join('\n');
+    const rec = (id, duration, syncedLyrics, extra = {}) =>
+        ({id, trackName: 'Song', artistName: 'Band', duration, syncedLyrics, ...extra});
+    const want = {title: 'Song', artist: 'Band', durationS: 100};
+
+    test('timingsAgree: pequena diferença concorda, deslocada não', () => {
+        assert(timingsAgree(parseLrc(lrc(0)), parseLrc(lrc(0.3, 0.2))), 'devia concordar');
+        assert(!timingsAgree(parseLrc(lrc(0)), parseLrc(lrc(2))), 'deslocada 2 s');
+    });
+
+    test('pickSynced: o registro mal cronometrado perde para o consenso', () => {
+        // O primeiro tem a duração exata, mas está 3 s fora; dois independentes concordam.
+        const r = pickSynced([rec(1, 100, lrc(3)), rec(2, 101, lrc(0)), rec(3, 102, lrc(0.2))], want);
+        assertEqual([r.record.id, r.votes, r.exact], [2, 1, true]);
+    });
+
+    test('pickSynced: cópias idênticas não contam como confirmação', () => {
+        const r = pickSynced([rec(1, 100, lrc(3)), rec(2, 101, lrc(3)), rec(3, 101, lrc(0)), rec(4, 102, lrc(0.2))], want);
+        assertEqual(r.record.id, 3);
+    });
+
+    test('pickSynced: outra duração só se couber, e com exact=false', () => {
+        const r = pickSynced([rec(1, 117, lrc(0))], want);
+        assertEqual([r.record.id, r.exact], [1, false]);
+        assertEqual(pickSynced([rec(1, 140, lrc(0))], want), null);      // longe demais
+        assertEqual(pickSynced([rec(1, 117, lrc(25))], want), null);     // não cabe na faixa
+        // Player sem duração: usa, mas sem garantia.
+        assertEqual(pickSynced([rec(1, 112, lrc(0))], {...want, durationS: 0}).exact, false);
+    });
+
+    test('pickSynced: crossfade encurta a faixa em até 12 s', () => {
+        // Spotify com crossfade: informa 108 s para uma música de 120 s, e a
+        // última linha pode até passar do fim informado.
+        const r = pickSynced([rec(1, 120, lrc(30))], {...want, durationS: 108});
+        assertEqual([r.record.id, r.exact], [1, true]);
+        // Um registro de 107 s mal cronometrado não vence o consenso dos de 120 s.
+        const c = pickSynced([rec(1, 107, lrc(4)), rec(2, 120, lrc(0)), rec(3, 119, lrc(0.2))],
+            {...want, durationS: 108});
+        assert(c.record.id !== 1, 'pegou o mal cronometrado');
+        // O contrário (registro 12 s mais curto) não é crossfade.
+        assertEqual(pickSynced([rec(1, 88, lrc(0))], want).exact, false);
+    });
+
+    test('pickSynced: rejeita outra música, outro artista e outra versão', () => {
+        assertEqual(pickSynced([rec(1, 100, lrc(0), {trackName: 'Song of Love'})], want), null);
+        assertEqual(pickSynced([rec(1, 100, lrc(0), {artistName: 'Outra'})], want), null);
+        assertEqual(pickSynced([rec(1, 100, lrc(0), {trackName: 'Song (Live)'})], want), null);
+        assertEqual(pickSynced([rec(1, 100, lrc(0), {trackName: 'Song (Sped Up)'})], want), null);
+        assertEqual(pickSynced([rec(1, 100, lrc(0), {trackName: 'Song (Ao Vivo)'})],
+            {...want, title: 'Song - Live'}).record.id, 1);
+        assertEqual(pickSynced([rec(1, 100, 'sem tempos')], want), null);
+        assertEqual(pickSynced(null, want), null);
+    });
+
+    test('learnCrossfade: deduz 12 s, 0 s ou espera ter certeza', () => {
+        const hint = (durationS, ...durations) => crossfadeHint(
+            durations.map(d => ({trackName: 'Song', artistName: 'Band', duration: d})), {...want, durationS});
+        const fade = [hint(108, 120, 120, 107), hint(200, 212, 211.5), hint(150, 162, 150)];
+        assertEqual(learnCrossfade(fade.slice(0, 2)), null);
+        assertEqual(learnCrossfade(fade), 12);
+        assertEqual(learnCrossfade([hint(120, 120, 121), hint(200, 200), hint(150, 151, 162)]), 0);
+        assertEqual(hint(100), null);
+        // Com o crossfade conhecido, a edição que bate por acaso perde.
+        const r = pickSynced([rec(1, 108, lrc(4)), rec(2, 109, lrc(4.2)), rec(3, 120, lrc(0))],
+            {...want, durationS: 108, crossfadeS: 12});
+        assertEqual(r.record.id, 3);
     });
 }

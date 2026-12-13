@@ -34,6 +34,12 @@ for (let i = 0; i < System.programArgs.length; i++) {
     else if (arg === '--desktop-entry') opts.desktopEntry = next();
     else if (arg === '--paused') opts.paused = true;
     else if (arg === '--track') opts.track = Number(next());
+    // Maus comportamentos de players reais (ver scripts/nested-sync-test.sh):
+    else if (arg === '--position-errors') opts.positionErrors = Number(next()); // falha as N primeiras leituras
+    else if (arg === '--position-seconds') opts.positionSeconds = true;  // só segundos inteiros
+    else if (arg === '--late-length') opts.lateLength = Number(next());  // manda a duração depois de N ms
+    else if (arg === '--silent-seek') opts.silentSeek = true;            // não emite Seeked
+    else if (arg === '--ignore-pause') opts.ignorePause = true;          // aceita Pause e não faz nada
     else if (arg === '--no-shuffle') opts.shuffle = false; // imita player sem "aleatório"
     // Faixa exata (para imitar o que um app real manda — ex.: dados do Deezer)
     else if (arg === '--title') opts.custom.title = next();
@@ -105,6 +111,14 @@ const setPos = p => {
 };
 const trackId = () => `/org/wavebar_music/fake/track${index}`;
 
+let lengthAt = GLib.get_monotonic_time() + (opts.lateLength ?? 0) * 1000;
+if (opts.lateLength) {
+    GLib.timeout_add(GLib.PRIORITY_DEFAULT, opts.lateLength + 20, () => {
+        notify('Metadata');
+        return GLib.SOURCE_REMOVE;
+    });
+}
+
 function metadata() {
     const t = TRACKS[index];
     const md = {
@@ -113,7 +127,7 @@ function metadata() {
         'xesam:artist': new GLib.Variant('as', t.artist),
         'xesam:album': new GLib.Variant('s', t.album),
     };
-    if (t.length)
+    if (t.length && !(opts.lateLength && GLib.get_monotonic_time() < lengthAt))
         md['mpris:length'] = new GLib.Variant('x', t.length * 1e6);
     if (t.art)
         md['mpris:artUrl'] = new GLib.Variant('s', t.art);
@@ -220,7 +234,9 @@ const player = {
         return metadata();
     },
     get Position() {
-        return position();
+        if (opts.positionErrors-- > 0)
+            throw new Error('Position indisponível (simulado)');
+        return opts.positionSeconds ? Math.floor(position() / 1e6) * 1e6 : position();
     },
     Rate: 1, Volume: 1, MinimumRate: 1, MaximumRate: 1,
     CanGoNext: true, CanGoPrevious: true, CanPlay: true, CanPause: true,
@@ -228,9 +244,16 @@ const player = {
     Next: () => changeTrack(1),
     Previous: () => changeTrack(-1),
     Play: () => setStatus('Playing'),
-    Pause: () => setStatus('Paused'),
+    Pause() {
+        print('recebi Pause');
+        if (!opts.ignorePause)
+            setStatus('Paused');
+    },
     Stop: () => setStatus('Stopped'),
-    PlayPause: () => setStatus(status === 'Playing' ? 'Paused' : 'Playing'),
+    PlayPause() {
+        print('recebi PlayPause');
+        setStatus(status === 'Playing' ? 'Paused' : 'Playing');
+    },
     OpenUri() {},
     Seek(offset) {
         setPos(Math.max(0, position() + offset));
@@ -240,7 +263,8 @@ const player = {
         if (id !== trackId())
             return; // a especificação manda ignorar trackId desatualizado
         setPos(pos);
-        playerExport.emit_signal('Seeked', new GLib.Variant('(x)', [pos]));
+        if (!opts.silentSeek)
+            playerExport.emit_signal('Seeked', new GLib.Variant('(x)', [pos]));
         print(`⇥ seek ${(pos / 1e6).toFixed(1)} s`);
     },
 };

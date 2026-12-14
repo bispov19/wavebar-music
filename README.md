@@ -37,6 +37,7 @@ Controle de mídia universal para o painel do GNOME Shell 51.
 - Opção de **ocultar o ícone do painel superior** (para quem usa o wavebar-music-pill na Orla Dock).
 - **Clique esquerdo** no ícone: pausa o que estiver tocando, em qualquer player (se houver vários tocando, pausa todos). O clique seguinte retoma exatamente os que ele pausou; se não houver nenhum, retoma o último player usado.
 - **Clique direito** no ícone (ou Enter/Espaço com o ícone focado): abre o card com a capa, o título, o artista, o player, a **letra com rolagem automática**, a **onda de progresso** (clique ou arraste para pular) e os controles.
+- **Card compacto** (cerca de 300 × 310 px): miniatura da capa com título, artista e player ao lado, letra, onda com os tempos nas pontas, controles e volume. O tamanho nunca muda, e textos longos deslizam até o fim em vez de serem cortados.
 - Botões **Aleatório** (à esquerda) e **Repetir** (à direita) no card. O Repetir alterna entre não repetir, repetir a lista e repetir a música. Ligados, ficam na cor de destaque. Aparecem quando o player oferece a opção: Spotify, Deezer e VLC têm; navegadores não. Se o player só oferece um dos dois, o outro lado fica vazio para o play/pause continuar centralizado.
 - **Volume do app** logo abaixo dos controles: ajusta só o volume do player mostrado no card (o mesmo de Configurações › Som › Níveis de volume). O volume geral continua no painel do GNOME e nas teclas de volume. Clique no ícone para silenciar/ativar o app; a porcentagem aparece enquanto você ajusta. Se o app não tiver áudio aberto no momento (ex.: navegador pausado), o slider fica apagado.
 - **Tema claro e escuro**, com integração ao **Blur my Shell**.
@@ -180,7 +181,8 @@ lib/mpris.js          players MPRIS via D-Bus (sem dependência do Shell), repet
 lib/appLookup.js      descobre o app (.desktop) de cada player
 lib/appearance.js     tema claro/escuro + integração com o Blur my Shell
 lib/panelIndicator.js botão do painel: pílula compacta/expandida + ícone de equalizador (Cairo + Clutter.Timeline)
-lib/pillDetails.js    capa redonda + título com rolagem (marquee) da pílula expandida
+lib/pillDetails.js    capa redonda + título da pílula expandida
+lib/marqueeLabel.js   texto que desliza sozinho quando não cabe (pílula e card)
 lib/progressRing.js   contorno de progresso em volta da pílula (Cairo, interpolado por quadro)
 lib/coverColor.js     cor dominante da capa (GdkPixbuf assíncrono, 24×24, com cache)
 lib/color.js          funções puras de cor: dominante, contraste, mistura (testáveis com gjs)

@@ -106,8 +106,8 @@
  */
 
 .wavebar-music-menu-content {
-    padding: 14px;
-    border-radius: 26px;
+    padding: 12px;
+    border-radius: 24px;
 }
 
 .popup-menu-content.wavebar-music-menu-content.wavebar-music-bg-dark {
@@ -131,8 +131,8 @@
 /* ---------- Card ---------- */
 
 .wavebar-music-card {
-    width: 300px;
-    spacing: 10px;
+    width: 276px;
+    spacing: 6px;
     color: #ffffff;
 }
 
@@ -140,9 +140,14 @@
     color: #1c1c20;
 }
 
+/* Miniatura: a altura dela é a do cabeçalho. */
+.wavebar-music-header {
+    spacing: 10px;
+}
+
 .wavebar-music-cover {
-    width: 300px;
-    height: 300px;
+    width: 68px;
+    height: 68px;
     border-radius: 12px; /* o card ajusta para ficar concêntrico com o menu */
     background-size: cover;
 }
@@ -155,7 +160,7 @@
 }
 
 .wavebar-music-cover-placeholder {
-    icon-size: 96px;
+    icon-size: 32px;
     color: rgba(255, 255, 255, 0.6);
 }
 
@@ -164,16 +169,16 @@
 }
 
 .wavebar-music-info {
-    spacing: 2px;
-    padding: 4px 4px 0;
+    spacing: 1px;
 }
 
 .wavebar-music-title {
-    font-size: 1.25em;
+    font-size: 1.1em;
     font-weight: 800;
 }
 
 .wavebar-music-artist {
+    font-size: 0.92em;
     color: rgba(255, 255, 255, 0.7);
 }
 
@@ -181,16 +186,16 @@
     color: rgba(0, 0, 0, 0.6);
 }
 
-/* Linha do player: ‹  [ícone] Spotify  1/2  › */
+/* Linha do player: [ícone] Spotify      ‹ 1/2 › */
 .wavebar-music-player-row {
-    spacing: 4px;
+    spacing: 2px;
 }
 
 .wavebar-music-app-button {
-    padding: 4px 8px;
+    padding: 2px 8px 2px 0;
     border-radius: 999px;
     color: rgba(255, 255, 255, 0.75);
-    font-size: 0.9em;
+    font-size: 0.85em;
 }
 
 .wavebar-music-app-button:hover,
@@ -214,7 +219,7 @@
 }
 
 .wavebar-music-app-icon {
-    icon-size: 16px;
+    icon-size: 14px;
 }
 
 .wavebar-music-player-count {
@@ -265,6 +270,10 @@
     color: rgba(0, 0, 0, 0.3);
 }
 
+.wavebar-music-switch {
+    padding: 4px;
+}
+
 .wavebar-music-switch StIcon {
     icon-size: 14px;
 }
@@ -274,16 +283,16 @@
 /* Altura FIXA: mensagem ("Carregando letra…") e letra ficam uma sobre a
    outra (só a opacidade muda); o card nunca muda de tamanho por causa dela. */
 .wavebar-music-lyrics-area {
-    height: 120px;
+    height: 96px;
 }
 
 .wavebar-music-lyrics {
-    -st-vfade-offset: 28px;   /* esmaece o topo e a base da rolagem */
+    -st-vfade-offset: 22px;   /* esmaece o topo e a base da rolagem */
 }
 
 .wavebar-music-lyrics-box {
-    spacing: 6px;
-    padding: 4px 4px 32px;
+    spacing: 5px;
+    padding: 2px 0 20px;
 }
 
 .wavebar-music-lyric-line {
@@ -334,7 +343,7 @@
 }
 
 .wavebar-music-lyrics-status {
-    padding: 14px 8px;
+    padding: 8px;
     text-align: center;
     color: rgba(255, 255, 255, 0.5);
     font-style: italic;
@@ -355,12 +364,11 @@
 /* ---------- Onda de progresso ---------- */
 
 .wavebar-music-progress {
-    spacing: 4px;
-    padding-top: 2px;
+    spacing: 8px;
 }
 
 .wavebar-music-waveform {
-    height: 36px;
+    height: 28px;
     color: -st-accent-color;                          /* parte já tocada */
     -wavebar-music-rest-color: rgba(255, 255, 255, 0.22);   /* parte restante */
 }
@@ -398,20 +406,19 @@
 /* ---------- Controles ---------- */
 
 .wavebar-music-controls {
-    spacing: 18px;
-    padding-top: 2px;
+    spacing: 14px;
 }
 
 .wavebar-music-control {
-    padding: 10px;
+    padding: 8px;
 }
 
 .wavebar-music-control StIcon {
-    icon-size: 20px;
+    icon-size: 18px;
 }
 
 .wavebar-music-control.wavebar-music-play {
-    padding: 14px;
+    padding: 10px;
     background-color: #ffffff;
     color: #1c1c20;
 }
@@ -434,18 +441,18 @@
 }
 
 .wavebar-music-control.wavebar-music-play StIcon {
-    icon-size: 22px;
+    icon-size: 18px;
 }
 
 /* Aleatório e repetir: apagados quando desligados, cor de destaque quando ligados. */
 .wavebar-music-control.wavebar-music-toggle {
-    width: 18px;   /* mesmo tamanho dos dois lados (centraliza o play) */
-    height: 18px;
-    padding: 9px;
+    width: 16px;   /* mesmo tamanho dos dois lados (centraliza o play) */
+    height: 16px;
+    padding: 8px;
 }
 
 .wavebar-music-control.wavebar-music-toggle StIcon {
-    icon-size: 18px;
+    icon-size: 16px;
     color: rgba(255, 255, 255, 0.45);
 }
 
@@ -469,7 +476,7 @@
  */
 
 .wavebar-music-volume {
-    spacing: 8px;
+    spacing: 6px;
 }
 
 .wavebar-music-volume-icon StIcon {
